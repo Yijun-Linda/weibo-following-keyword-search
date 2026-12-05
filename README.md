@@ -1,5 +1,7 @@
 # weibo-following-keyword-search
 
+![Weibo Following Keyword Search](./image/Weibo%20Keyword%20Search%20Logo%20Presentation.png)
+
 A Tampermonkey userscript that collects Weibo search results for a keyword, fills in the full text of every post, and exports the result as JSON.
 
 按关键词采集微博搜索结果，逐条补全正文，导出 JSON。
