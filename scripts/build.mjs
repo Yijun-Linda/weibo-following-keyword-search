@@ -17,22 +17,23 @@ const OUT_FILE = join(ROOT, 'weibo-following-search.user.js');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 
 const header = `// ==UserScript==
-// @name         Weibo Following Keyword Search
-// @name:zh-CN   微博关注列表关键词搜索与导出
-// @namespace    https://github.com/Yijun-Linda/weibo-following-keyword-search
-// @version      ${pkg.version}
-// @description  Search Weibo posts by keyword from accounts you follow, then export matched posts as JSON.
+// @name              Weibo Following Keyword Search
+// @name:zh-CN        微博关注列表关键词搜索与导出
+// @namespace         https://github.com/Yijun-Linda/weibo-following-keyword-search
+// @version           ${pkg.version}
+// @author            @tuzizhang99
+// @description       Search Weibo posts by keyword from accounts you follow, then export matched posts as JSON.
 // @description:zh-CN 按关键词搜索你关注的人发布的微博，自动翻页采集，三并发补全正文，断点续跑，导出 JSON
-// @match        https://s.weibo.com/weibo*
-// @match        https://weibo.com/*
-// @match        https://www.weibo.com/*
-// @grant        GM_openInTab
-// @grant        GM_setValue
-// @grant        GM_getValue
-// @grant        GM_registerMenuCommand
-// @run-at       document-idle
-// @license      MIT
-// @supportURL   https://github.com/Yijun-Linda/weibo-following-keyword-search/issues
+// @match             https://s.weibo.com/weibo*
+// @match             https://weibo.com/*
+// @match             https://www.weibo.com/*
+// @grant             GM_openInTab
+// @grant             GM_setValue
+// @grant             GM_getValue
+// @grant             GM_registerMenuCommand
+// @run-at            document-idle
+// @license           MIT
+// @supportURL        https://github.com/Yijun-Linda/weibo-following-keyword-search/issues
 // ==/UserScript==
 `;
 

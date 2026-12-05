@@ -31,6 +31,7 @@ for (const field of [
   '@name',
   '@namespace',
   '@version',
+  '@author',
   '@description',
   '@run-at',
   '@license'
