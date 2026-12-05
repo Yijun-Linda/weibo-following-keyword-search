@@ -14,11 +14,7 @@ A Tampermonkey userscript that collects Weibo search results for a keyword, fill
 
 ## 安装
 
-先装 Tampermonkey（Chrome、Edge、Firefox 都有对应版本），然后打开：
-
-```
-https://raw.githubusercontent.com/Yijun-Linda/weibo-following-keyword-search/main/weibo-following-search.user.js
-```
+先装 Tampermonkey（Chrome、Edge、Firefox 都有对应版本）安装`weibo-following-keyword-search/main/weibo-following-search.user.js`
 
 Tampermonkey 会拦截并弹出安装页，点安装即可。以后升级重新打开同一个链接覆盖安装，本地已采集的数据不会丢。
 
@@ -53,35 +49,11 @@ Tampermonkey 会拦截并弹出安装页，点安装即可。以后升级重新�
 
 ## 已知限制
 
-脚本靠页面结构取数据，微博改版就会失效，这一点没有绕过的办法。
-
-三条并发已经比较克制，但短时间打开几百个详情页仍有触发风控的可能。建议一次处理控制在几百条以内，分几次跑。
-
-断点续跑的状态存在浏览器本地，换浏览器、清缓存、换设备都会丢。要长期保留，及时导出 JSON。
-
-正文取的是页面上渲染出来的文本，图片只保留 alt 文字，视频和转发链的原文不在其中。
-
-## 开发
-
-需要 Node 20 以上，不需要 Python。
-
-```bash
-npm install      # 只有一个 devDependency：esbuild
-npm run build    # 把 src/ 打成根目录的 weibo-following-search.user.js
-npm run test     # node:test，纯逻辑单元测试
-npm run verify   # 校验产物的头部字段、版本号、是否打成一个文件
-npm run check    # 上面三步串起来跑
-```
-
-源码分三层。`src/core.js` 是纯逻辑，不碰 DOM 与存储，测试全覆盖。`src/storage.js` 是 localStorage 的读写封装，后端可注入。`src/app.js` 是浏览器侧的调度代码，负责读页面、维护任务状态、开标签页。
-
-根目录的 `weibo-following-search.user.js` 是构建产物，不要手改。改 `src/`，再 `npm run build`。
-
-## Privacy
-
-This repository is designed to be publishable with only fake examples.
-
-脚本不读取 cookie，不上传任何数据，采集结果只写进当前浏览器的 localStorage。仓库里没有任何真实账号、邮箱、手机号、token 或内网地址，文档与测试里的链接和 ID 都是示例值。
+1. 脚本靠页面结构取数据，微博改版就会失效。
+2. 三条并发是测试下来不易触发风控的方法。
+3. 断点续跑的状态存在浏览器本地，换浏览器、清缓存、换设备都会丢。要长期保留，及时导出 JSON。
+4. 正文取的是页面上渲染出来的文本，图片只保留 alt 文字，视频和转发链的原文不在其中。
+5. 脚本不读取 cookie，不上传任何数据，采集结果只写进当前浏览器的 localStorage。
 
 ## License
 
