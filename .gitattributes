@@ -1,0 +1,9 @@
+# 本仓库的产物是单文件 userscript，源码与测试跨 Windows 与类 Unix 使用，
+# 统一按 LF 写入，避免整文件级别的行尾噪音掩盖真实改动。
+* text=auto eol=lf
+
+*.user.js text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.json text eol=lf
