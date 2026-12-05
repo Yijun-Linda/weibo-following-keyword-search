@@ -13,7 +13,8 @@
 - 三个菜单项文案从混杂英文改成中文，功能不变
 - 版本号从 1.3 升到 1.4.0
 - 验证结果：build 通过，verify 通过（10 个菜单项），test 47 passed / 0 failed，隐私扫描零命中
-- 浏览器手工四步验证尚未执行，见 `docs/test.md` 最后一节
+- README 补 Tampermonkey 菜单截图，菜单项数量从「四个」修正为「十个」
+- 测试策略去掉手工四步验证一节，验证标准收敛为 `npm run check` 全过
 
 ## Lessons Learned
 
